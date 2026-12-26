@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ridge Regression Model</title>
+    <style>
+      body {
+        font-family: "Segoe UI", sans-serif;
+      }
+      form {
+        align-self: center;
+        background-color: rgb(221, 234, 234);
+        justify-content: center;
+        text-align: center;
+        border-radius: 25px;
+      }
+      input {
+        height: 25px;
+        border-radius: 5px;
+        justify-self: center;
+        padding: 2px;
+        margin: 10px;
+      }
+      .button {
+        background-color: aquamarine;
+        height: 44px;
+        padding: 0px 20px 0px 20px;
+        margin-bottom: 20px;
+      }
+      .button:hover {
+        background-color: aqua;
+      }
+      .Result {
+        background: linear-gradient(120deg,rgb(229, 255, 0),rgb(0, 255, 21));
+        margin: 5px;
+        padding: 10px;
+        border-radius: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top">
+      <h1>Ridge Regression Model</h1>
+      <h2>Algerian Forest Fires</h2>
+    </div>
+    <form action="{{ url_for('predicting_data')}}" method="POST">
+      <input
+        type="text"
+        name="Temperature"
+        placeholder="Temperature(22-42)"
+        required="required"
+      /><br />
+      <input
+        type="text"
+        name="RH"
+        placeholder="RH(21-90)"
+        required="required"
+      /><br />
+      <input
+        type="text"
+        name="Ws"
+        placeholder="Ws(6-29)"
+        required="required"
+      /><br />
+      <input
+        type="text"
+        name="Rain"
+        placeholder="Rain(0-16.8)"
+        required="required"
+      /><br />
+      <input
+        type="text"
+        name="FFMC"
+        placeholder="FFMC(28.6 to 92.5)"
+        required="required"
+      /><br />
+      <input
+        type="text"
+        name="DMC"
+        placeholder="DMC(1.1 to 65.9)"
+        required="required"
+      /><br />
+      <input
+        type="text"
+        name="ISI"
+        placeholder="ISI(0 to 18.5)"
+        required="required"
+      /><br />
+      <input
+        type="text"
+        name="Region"
+        placeholder="Region (0 or 1)"
+        required="required"
+      /><br />
+      <input
+        type="text"
+        name="Classes"
+        placeholder="Classes (0:not fire or 1:fire)"
+        required="required"
+      /><br />
+
+      <input class="button" type="submit" />
+      <input class="button" type="reset" />
+    </form>
+    <form action="" class="Result">The FWI Prediction is {{ results }}</form>
+  </body>
+</html>
